@@ -1,0 +1,25 @@
+PANDUAN UPLOAD WEBSITE — RUANG GAGASAN (RPK PK IMM FAPERTA UMP)
+=================================================================
+
+Isi paket ZIP ini:
+1. index.html          -> Website portal 2 proker RPK (Mading Sekretariat & Kumpul Santai)
+2. PANDUAN-DEPLOY.txt  -> Petunjuk singkat cara mengonlinekan website
+
+CARA PALING CEPAT (GRATIS VIA NETLIFY DROP)
+--------------------------------------------
+1. Ekstrak file rpk-faperta-ump.zip ini ke satu folder (misalnya folder "rpk-faperta-ump").
+2. Pastikan file index.html berada langsung di dalam folder tersebut.
+3. Buka browser lalu kunjungi: https://app.netlify.com/drop (login atau daftar akun gratis dulu).
+4. Tarik (drag & drop) folder "rpk-faperta-ump" — atau langsung unggah file rpk-faperta-ump.zip ini — ke area unggah Netlify Drop.
+5. Setelah berhasil, ubah nama situs di pengaturan proyek Netlify agar rapi (contoh: rpk-faperta-ump.netlify.app).
+6. Pastikan visibilitas situs diatur ke Public agar bisa dibuka seluruh anggota tim.
+
+OPSI LAIN (CLOUDFLARE PAGES / GITHUB PAGES)
+--------------------------------------------
+- Cloudflare Pages: unggah folder hasil ekstrak atau sambungkan repositori GitHub.
+- GitHub Pages: buat repositori baru, upload index.html, lalu aktifkan Settings -> Pages.
+
+CATATAN PENYIMPANAN DATA
+------------------------
+- Semua perubahan isi mading, jadwal kumpul, daftar hadir, dan tugas tersimpan otomatis di browser masing-masing perangkat (localStorage).
+- Untuk menyamakan pembaruan data antar pengurus (Kabid, Sekbid, Anggota), gunakan tombol "Ekspor Cadangan JSON" di menu Tim & Data, kirim file .json ke grup WhatsApp, lalu buka lewat "Impor JSON".
