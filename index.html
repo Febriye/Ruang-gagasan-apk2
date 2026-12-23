@@ -1,0 +1,2225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Gagasan — Portal 2 Proker RPK PK IMM Faperta UMP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-soft: #F2EFEA;
+      --ink: #1F1D1A;
+      --ink-secondary: #5C574F;
+      --ink-muted: #8B857B;
+      --border: rgba(31, 29, 26, 0.09);
+      --border-strong: rgba(31, 29, 26, 0.16);
+      --maroon: #8B1E2D;
+      --maroon-hover: #731724;
+      --maroon-soft: #F7EBED;
+      --sage: #2E5A46;
+      --sage-hover: #244838;
+      --sage-soft: #EAF2EE;
+      --amber: #9A6324;
+      --amber-soft: #FBF2E6;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(31, 29, 26, 0.04), 0 4px 16px rgba(31, 29, 26, 0.03);
+      --shadow-md: 0 10px 30px rgba(31, 29, 26, 0.08);
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, Cambria, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    a { color: inherit; }
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      font-weight: 500;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.05;
+      color: var(--ink);
+      margin: 2px 0 0;
+      font-weight: 400;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink-secondary);
+      font-weight: 500;
+      font-size: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-soft);
+      color: var(--ink);
+    }
+
+    .nav-btn.active {
+      background: var(--maroon-soft);
+      color: var(--maroon);
+      border-color: rgba(139, 30, 45, 0.12);
+      font-weight: 600;
+    }
+
+    .nav-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      padding: 14px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 32px 36px 80px;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* Mobile Header */
+    .mobile-bar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mobile-tabs {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+    }
+
+    .mobile-tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mobile-tab-btn.active {
+      color: var(--maroon);
+      background: var(--maroon-soft);
+      font-weight: 600;
+    }
+
+    .mobile-tab-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    /* Typography & Page Header */
+    .page-section {
+      display: none;
+      animation: fadeSlide 0.22s ease;
+    }
+    .page-section.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--maroon);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow-sage { color: var(--sage); }
+
+    h1.display-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.04;
+      font-weight: 400;
+      margin: 10px 0 12px;
+      letter-spacing: -0.01em;
+    }
+
+    h2.section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.6vw, 38px);
+      line-height: 1.1;
+      font-weight: 400;
+      margin: 6px 0 8px;
+    }
+
+    h3.card-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: 15px;
+      color: var(--ink-secondary);
+      max-width: 64ch;
+      margin: 0;
+    }
+
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { background: var(--surface-soft); }
+    .btn svg { width: 16px; height: 16px; }
+
+    .btn-primary {
+      background: var(--maroon);
+      color: #FFFFFF;
+      border-color: var(--maroon);
+    }
+    .btn-primary:hover { background: var(--maroon-hover); border-color: var(--maroon-hover); }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+      border-color: var(--sage);
+    }
+    .btn-sage:hover { background: var(--sage-hover); border-color: var(--sage-hover); }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 7px 10px;
+    }
+    .btn-ghost:hover { background: var(--surface-soft); color: var(--ink); }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+    }
+
+    .btn-danger {
+      color: var(--maroon);
+      border-color: rgba(139, 30, 45, 0.25);
+      background: var(--maroon-soft);
+    }
+    .btn-danger:hover {
+      background: #F0DCE0;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-soft {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 30, 45, 0.08), transparent 70%);
+      pointer-events: none;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.1;
+      margin: 6px 0 4px;
+      color: var(--ink);
+    }
+
+    .kpi-note {
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .proker-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      border-top: 3px solid var(--maroon);
+    }
+    .proker-card.sage { border-top-color: var(--sage); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-maroon { background: var(--maroon-soft); color: var(--maroon); }
+    .badge-sage { background: var(--sage-soft); color: var(--sage); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-neutral { background: var(--surface-soft); color: var(--ink-secondary); }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--maroon);
+      transition: width 0.25s ease;
+    }
+    .progress-bar.sage { background: var(--sage); }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      outline: none;
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(139, 30, 45, 0.1);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 92px;
+      line-height: 1.5;
+    }
+
+    /* Checklist & Task Rows */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      transition: background 0.15s ease;
+    }
+
+    .check-item.done {
+      background: #FAF9F6;
+      opacity: 0.8;
+    }
+
+    .check-item.done .check-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--sage);
+      margin-top: 2px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Filter Pills */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .pill.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* Sticky Notes */
+    .note-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .sticky-note {
+      border-radius: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(31, 29, 26, 0.08);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13.5px;
+    }
+
+    .sticky-ivory { background: #FDF7E7; }
+    .sticky-rose { background: #FAF0F1; }
+    .sticky-sage { background: #EEF5F1; }
+
+    .sticky-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Topic Box */
+    .topic-spotlight {
+      background: linear-gradient(135deg, var(--sage-soft), #F8F7F4);
+      border: 1px solid rgba(46, 90, 70, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .topic-text {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      line-height: 1.22;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      background: #FAF9F6;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 29, 26, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Toast */
+    .toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: var(--shadow-md);
+      animation: fadeSlide 0.2s ease;
+    }
+
+    /* Print Mading Sheet (Hidden on screen) */
+    .print-sheet { display: none; }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { display: block; }
+      .sidebar { display: none; }
+      .mobile-bar { display: flex; }
+      .mobile-tabs { display: grid; }
+      .main { padding: 20px 16px 96px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .toast-wrap { bottom: 82px; right: 16px; left: 16px; align-items: center; }
+    }
+
+    @media (max-width: 500px) {
+      .grid-4 { grid-template-columns: 1fr; }
+      .hero-card { padding: 20px; }
+      .card { padding: 18px; }
+    }
+
+    /* Print A4 Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body { background: #FFFFFF !important; color: #111111 !important; }
+      .app-shell, .mobile-bar, .mobile-tabs, .toast-wrap, .modal-backdrop { display: none !important; }
+      .print-sheet {
+        display: block !important;
+        width: 100%;
+      }
+      .print-frame {
+        border: 1.5px dashed #8B857B;
+        padding: 18px;
+        border-radius: 10px;
+      }
+      .print-header {
+        border-bottom: 2px solid #8B1E2D;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+      }
+      .print-title {
+        font-family: var(--font-serif);
+        font-size: 38px;
+        line-height: 1;
+        margin: 4px 0;
+        color: #1F1D1A;
+      }
+      .print-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .print-box {
+        border: 1px solid #D6D2CA;
+        border-radius: 10px;
+        padding: 14px;
+        break-inside: avoid;
+      }
+      .print-box-label {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #8B1E2D;
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+      .print-box h4 {
+        font-size: 16px;
+        margin: 0 0 6px;
+      }
+      .print-box p {
+        font-size: 12.5px;
+        line-height: 1.5;
+        margin: 0;
+        white-space: pre-line;
+      }
+      .print-notes {
+        border-top: 1px dashed #B5B0A6;
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+      .print-note-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .print-note-item {
+        background: #F8F7F4;
+        border: 1px solid #E2DED6;
+        border-radius: 8px;
+        padding: 9px;
+        font-size: 11px;
+      }
+      .print-footer {
+        margin-top: 14px;
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: #5C574F;
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Top Header -->
+  <header class="mobile-bar">
+    <div>
+      <div class="brand-tag" style="font-size:10px;">RPK • PK IMM FAPERTA UMP</div>
+      <div style="font-family:var(--font-serif);font-size:23px;line-height:1.05;">Ruang Gagasan</div>
+    </div>
+    <span class="badge badge-sage" id="mobile-save-badge">Tersimpan</span>
+  </header>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <span class="brand-tag">RPK • Periode 2026/2027</span>
+          <div class="brand-title">Ruang Gagasan</div>
+          <div class="brand-sub">PK IMM Fakultas Pertanian<br/>Universitas Muhammadiyah Palembang</div>
+        </div>
+
+        <nav class="nav-list" aria-label="Menu utama">
+          <button class="nav-btn active" data-tab="ringkasan" onclick="switchTab('ringkasan')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+            <span>Ringkasan</span>
+          </button>
+          <button class="nav-btn" data-tab="mading" onclick="switchTab('mading')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14l-4-2.5L12 19l-4-2.5L4 19V5z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="14" y2="12"/></svg>
+            <span>Mading Sekretariat</span>
+          </button>
+          <button class="nav-btn" data-tab="kumpul" onclick="switchTab('kumpul')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+            <span>Kumpul Santai</span>
+          </button>
+          <button class="nav-btn" data-tab="tim" onclick="switchTab('tim')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Tim & Data</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-foot">
+        <div><span class="status-dot"></span><strong>Penyimpanan lokal aktif</strong></div>
+        <div style="margin-top:4px;line-height:1.4;">Perubahan otomatis tersimpan di perangkat ini. Gunakan <em>Ekspor JSON</em> untuk berbagi update ke pengurus lain.</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- TAB 1: RINGKASAN -->
+      <section class="page-section active" id="tab-ringkasan">
+        <div class="hero-card">
+          <span class="eyebrow">PK IMM Fakultas Pertanian UMP • Bidang RPK</span>
+          <h1 class="display-title">Ruang Gagasan</h1>
+          <p class="lead">Portal kerja sederhana untuk mengelola dua program kerja utama Bidang Riset dan Pengembangan Keilmuan periode 2026/2027: <strong>Mading Sekretariat</strong> dan <strong>Kumpul Santai</strong>.</p>
+          <div class="btn-row" style="margin-top:20px;">
+            <button class="btn btn-primary" onclick="copyCanvaDraft()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Salin Draf Teks Canva
+            </button>
+            <button class="btn btn-sage" onclick="copyKumpulInvite()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Salin Undangan WA
+            </button>
+            <button class="btn" onclick="printMading()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Cetak Mading A4
+            </button>
+          </div>
+        </div>
+
+        <div class="grid-4" id="kpi-grid"></div>
+
+        <div class="grid-2" style="margin-bottom:22px;">
+          <div class="card proker-card">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <span class="badge badge-maroon">Proker 01 • Bulanan</span>
+                <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);" id="ov-mading-edition">Vol. 01</span>
+              </div>
+              <h2 class="section-title" style="margin-top:0;">Mading Sekretariat</h2>
+              <p class="lead" style="font-size:14px;">Papan informasi visual di sekretariat sekaligus bahan <em>carousel</em> digital bersama Bidang Medkom. Fokus pada isu kampus, tips praktikum/kuliah Faperta, suara kader, dan papan interaktif <em>sticky notes</em>.</p>
+              <div style="margin-top:16px;">
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px;">
+                  <span style="color:var(--ink-secondary);">Progres Checklist Edisi</span>
+                  <strong id="ov-mading-pct">0%</strong>
+                </div>
+                <div class="progress-wrap"><div class="progress-bar" id="ov-mading-bar" style="width:0%"></div></div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary btn-sm" onclick="switchTab('mading')">Kelola Mading</button>
+              <button class="btn btn-sm" onclick="copyCanvaDraft()">Salin Teks Canva</button>
+            </div>
+          </div>
+
+          <div class="card proker-card sage">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <span class="badge badge-sage">Proker 02 • 2 Pekan Sekali</span>
+                <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);" id="ov-kumpul-count">0 riwayat</span>
+              </div>
+              <h2 class="section-title" style="margin-top:0;">Kumpul Santai</h2>
+              <p class="lead" style="font-size:14px;">Sesi ngobrol tanpa kesan kaku untuk bahas perkuliahan, tugas/praktikum lintas prodi, dan membangun <em>chemistry</em> antar anggota RPK supaya tim makin kompak dan nyaman berdiskusi.</p>
+              <div class="card-soft" style="margin-top:14px;padding:12px 14px;">
+                <div style="font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;color:var(--sage);margin-bottom:3px;">Agenda Terdekat</div>
+                <div style="font-weight:700;font-size:14px;" id="ov-kumpul-title">-</div>
+                <div style="font-size:12.5px;color:var(--ink-secondary);margin-top:2px;" id="ov-kumpul-meta">-</div>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-sage btn-sm" onclick="switchTab('kumpul')">Atur Pertemuan</button>
+              <button class="btn btn-sm" onclick="copyKumpulInvite()">Salin Undangan WA</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div>
+              <h3 class="card-title">Tugas Tim yang Perlu Dijalankan</h3>
+              <p style="font-size:13px;color:var(--ink-secondary);margin:0;">Ringkasan tugas mikro yang belum selesai. Klik tombol salin WA untuk mengirim pengingat santai ke PIC.</p>
+            </div>
+            <button class="btn btn-sm" onclick="switchTab('tim')">Lihat Semua Tugas</button>
+          </div>
+          <div class="stack" id="ov-pending-tasks"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: MADING SEKRETARIAT -->
+      <section class="page-section" id="tab-mading">
+        <div class="header-row">
+          <div>
+            <span class="eyebrow">Proker 01 • Terbit Bulanan</span>
+            <h2 class="section-title">Mading Sekretariat</h2>
+            <p class="lead">Susun draf isi mading langsung di sini, salin ke Canva untuk ditata Sekbid/Medkom, atau cetak langsung ukuran A4.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="copyCanvaDraft()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Salin Draf Teks Canva
+            </button>
+            <button class="btn" onclick="printMading()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              Cetak / PDF A4
+            </button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <h3 class="card-title" style="margin-bottom:14px;">Identitas Edisi Aktif</h3>
+          <div class="grid-3">
+            <div class="field" style="margin-bottom:0;">
+              <label for="m-edition">Nomor / Label Edisi</label>
+              <input class="input" id="m-edition" oninput="updateMadingMeta('edition', this.value)" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="m-month">Bulan Terbit</label>
+              <input class="input" id="m-month" oninput="updateMadingMeta('month', this.value)" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="m-pic">Penanggung Jawab Edisi</label>
+              <input class="input" id="m-pic" oninput="updateMadingMeta('pic', this.value)" />
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:14px;">
+            <div class="field" style="margin-bottom:0;">
+              <label for="m-theme">Tema Utama Edisi</label>
+              <input class="input" id="m-theme" oninput="updateMadingMeta('theme', this.value)" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="m-canva">Tautan Folder Canva / Google Drive (Opsional)</label>
+              <input class="input" id="m-canva" placeholder="https://www.canva.com/..." oninput="updateMadingMeta('canvaLink', this.value)" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" id="mading-slots-grid" style="margin-bottom:18px;"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <div>
+                <h3 class="card-title">Checklist Produksi Edisi</h3>
+                <p style="font-size:12.5px;color:var(--ink-secondary);margin:0;">Centang tiap tahap dari draf sampai tempel di papan.</p>
+              </div>
+              <span class="badge badge-maroon" id="mading-check-badge">0/6</span>
+            </div>
+            <div class="stack" id="mading-checklist"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+              <div>
+                <h3 class="card-title">Papan Interaktif (Sticky Notes)</h3>
+                <p style="font-size:12.5px;color:var(--ink-secondary);margin:0;">Ide topik, curhat kuliah, atau usulan kader untuk edisi ini.</p>
+              </div>
+              <button class="btn btn-sm btn-primary" onclick="openNoteModal()">+ Catatan</button>
+            </div>
+            <div class="note-grid" id="sticky-notes-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: KUMPUL SANTAI -->
+      <section class="page-section" id="tab-kumpul">
+        <div class="header-row">
+          <div>
+            <span class="eyebrow eyebrow-sage">Proker 02 • 2 Pekan Sekali</span>
+            <h2 class="section-title">Kumpul Santai &amp; Chemistry</h2>
+            <p class="lead">Wadah ngobrol ringan seputar perkuliahan, tugas lintas prodi, dan saling kenal antar anggota biar tim RPK solid.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sage" onclick="copyKumpulInvite()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Salin Undangan WA
+            </button>
+            <button class="btn" onclick="openLogModal()">+ Catat Hasil Pertemuan</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:18px;">
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:14px;">Atur Jadwal Kumpul Berikutnya</h3>
+            <div class="field">
+              <label for="k-title">Judul / Nama Sesi</label>
+              <input class="input" id="k-title" oninput="updateKumpul('title', this.value)" />
+            </div>
+            <div class="grid-2">
+              <div class="field">
+                <label for="k-date">Hari &amp; Tanggal</label>
+                <input class="input" id="k-date" oninput="updateKumpul('date', this.value)" />
+              </div>
+              <div class="field">
+                <label for="k-time">Waktu</label>
+                <input class="input" id="k-time" oninput="updateKumpul('time', this.value)" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="k-place">Lokasi (Sekretariat / Taman / Kafe)</label>
+              <input class="input" id="k-place" oninput="updateKumpul('place', this.value)" />
+            </div>
+            <div class="field">
+              <label for="k-topic">Fokus Obrolan</label>
+              <textarea class="textarea" id="k-topic" style="min-height:70px;" oninput="updateKumpul('topic', this.value)"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label for="k-note">Catatan Tambahan (mis. bawa laptop / patungan kopi)</label>
+              <input class="input" id="k-note" oninput="updateKumpul('note', this.value)" />
+            </div>
+          </div>
+
+          <div class="stack" style="gap:16px;">
+            <div class="topic-spotlight">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="badge badge-sage">Pemantik Obrolan Acak</span>
+                <span style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);" id="topic-category">Perkuliahan</span>
+              </div>
+              <p class="topic-text" id="random-topic-text">-</p>
+              <div class="btn-row" style="margin-top:4px;">
+                <button class="btn btn-sage btn-sm" onclick="spinRandomTopic()">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                  Pilih Topik Acak
+                </button>
+                <button class="btn btn-sm" onclick="useTopicForSession()">Pakai ke Jadwal</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <div>
+                  <h3 class="card-title">Daftar Hadir Sesi Ini</h3>
+                  <p style="font-size:12.5px;color:var(--ink-secondary);margin:0;">Target realistis: cukup 7–10 anggota rutin dulu.</p>
+                </div>
+                <span class="badge badge-neutral" id="attendee-badge">0 hadir</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <input class="input" id="att-name" placeholder="Nama anggota" style="flex:1;min-width:140px;" />
+                <select class="select" id="att-prodi" style="width:auto;min-width:150px;">
+                  <option value="Agroteknologi">Agroteknologi</option>
+                  <option value="Agribisnis">Agribisnis</option>
+                  <option value="Ilmu & Teknologi Pangan">Ilmu &amp; Teknologi Pangan</option>
+                  <option value="Akuakultur">Akuakultur</option>
+                  <option value="Kehutanan">Kehutanan</option>
+                </select>
+                <button class="btn btn-sage btn-sm" onclick="addAttendee()">Tambah</button>
+              </div>
+              <div class="stack" id="attendees-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+            <div>
+              <h3 class="card-title">Riwayat Kumpul Santai</h3>
+              <p style="font-size:12.5px;color:var(--ink-secondary);margin:0;">Arsip ringan untuk bahan evaluasi dan LPJ akhir periode.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Judul / Topik</th>
+                  <th>Hadir</th>
+                  <th>Catatan / Kesepakatan</th>
+                  <th style="width:72px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="kumpul-logs-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: TIM & DATA -->
+      <section class="page-section" id="tab-tim">
+        <div class="header-row">
+          <div>
+            <span class="eyebrow">Koordinasi Internal &amp; Cadangan</span>
+            <h2 class="section-title">Tim, Tugas Mikro &amp; Data</h2>
+            <p class="lead">Bagi kerjaan kecil yang jelas (aksi + tenggat + PIC) biar Kabid, Sekbid, dan anggota tidak kewalahan.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="openTaskModal()">+ Tambah Tugas</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <div class="pill-row" id="task-filter-pills">
+              <button class="pill active" onclick="setTaskFilter('Semua', this)">Semua</button>
+              <button class="pill" onclick="setTaskFilter('Mading Sekretariat', this)">Mading Sekretariat</button>
+              <button class="pill" onclick="setTaskFilter('Kumpul Santai', this)">Kumpul Santai</button>
+              <button class="pill" onclick="setTaskFilter('Belum Selesai', this)">Belum Selesai</button>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);" id="task-summary-text">0 tugas</span>
+          </div>
+          <div class="stack" id="tasks-list"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Cadangan &amp; Berbagi Data (JSON)</h3>
+            <p style="font-size:13.5px;color:var(--ink-secondary);margin:6px 0 14px;">Karena website ini berjalan statis tanpa server database berbayar, semua perubahan tersimpan di browser perangkat masing-masing (<code>localStorage</code>). Kirim file JSON ini ke grup pengurus kalau ingin menyamakan data.</p>
+            <div class="btn-row">
+              <button class="btn btn-sage btn-sm" onclick="exportJSON()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Ekspor Cadangan JSON
+              </button>
+              <label class="btn btn-sm" style="cursor:pointer;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                Impor JSON
+                <input type="file" accept="application/json" style="display:none;" onchange="importJSON(event)" />
+              </label>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Atur Ulang Data Awal</h3>
+            <p style="font-size:13.5px;color:var(--ink-secondary);margin:6px 0 14px;">Mengembalikan seluruh isi mading, jadwal kumpul, presensi, catatan, dan daftar tugas ke contoh bawaan portal. Pastikan sudah mengekspor cadangan jika diperlukan.</p>
+            <button class="btn btn-danger btn-sm" onclick="openResetModal()">Reset ke Data Default</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-tabs" aria-label="Menu bawah">
+    <button class="mobile-tab-btn active" data-tab="ringkasan" onclick="switchTab('ringkasan')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span>Ringkasan</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="mading" onclick="switchTab('mading')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14l-4-2.5L12 19l-4-2.5L4 19V5z"/></svg>
+      <span>Mading</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="kumpul" onclick="switchTab('kumpul')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/></svg>
+      <span>Kumpul</span>
+    </button>
+    <button class="mobile-tab-btn" data-tab="tim" onclick="switchTab('tim')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+      <span>Tim &amp; Data</span>
+    </button>
+  </nav>
+
+  <!-- Printable A4 Mading Sheet -->
+  <section class="print-sheet" id="print-sheet"></section>
+
+  <!-- Modal: Add Sticky Note -->
+  <div class="modal-backdrop" id="modal-note">
+    <div class="modal">
+      <h3 class="card-title" style="font-size:20px;margin-bottom:4px;">Tambah Catatan Papan Interaktif</h3>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 16px;">Tulis ide topik diskusi, tips kuliah, atau usulan kader untuk mading.</p>
+      <div class="field">
+        <label for="note-author">Nama / Inisial (opsional)</label>
+        <input class="input" id="note-author" placeholder="mis. Kader Agrotek '25" />
+      </div>
+      <div class="field">
+        <label for="note-text">Isi Catatan</label>
+        <textarea class="textarea" id="note-text" placeholder="Tulis singkat dan santai..."></textarea>
+      </div>
+      <div class="field">
+        <label for="note-tone">Warna Kartu</label>
+        <select class="select" id="note-tone">
+          <option value="ivory">Krem Hangat</option>
+          <option value="rose">Merah Muda Lembut (Marun)</option>
+          <option value="sage">Hijau Sage Lembut</option>
+        </select>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('modal-note')">Batal</button>
+        <button class="btn btn-primary" onclick="saveNote()">Tempel Catatan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add/Edit Task -->
+  <div class="modal-backdrop" id="modal-task">
+    <div class="modal">
+      <h3 class="card-title" style="font-size:20px;margin-bottom:4px;" id="modal-task-title">Tambah Tugas Mikro</h3>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 16px;">Pastikan instruksi spesifik: aksi jelas, contoh bila perlu, dan tenggat.</p>
+      <input type="hidden" id="task-edit-id" />
+      <div class="field">
+        <label for="task-title">Nama Tugas</label>
+        <input class="input" id="task-title" placeholder="mis. Kumpulkan 2 artikel ringan untuk Pojok Kuliah" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="task-proker">Program Kerja</label>
+          <select class="select" id="task-proker">
+            <option value="Mading Sekretariat">Mading Sekretariat</option>
+            <option value="Kumpul Santai">Kumpul Santai</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="task-pic">PIC / Penanggung Jawab</label>
+          <input class="input" id="task-pic" placeholder="mis. Sekbid RPK" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="task-due">Tenggat Waktu</label>
+          <input class="input" id="task-due" placeholder="mis. Rabu, 20.00 WIB" />
+        </div>
+        <div class="field">
+          <label for="task-status">Status</label>
+          <select class="select" id="task-status">
+            <option value="Belum">Belum</option>
+            <option value="Proses">Proses</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="task-note">Catatan / Contoh Referensi</label>
+        <textarea class="textarea" id="task-note" style="min-height:70px;" placeholder="Tambahkan detail singkat atau link contoh..."></textarea>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('modal-task')">Batal</button>
+        <button class="btn btn-primary" onclick="saveTask()">Simpan Tugas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Kumpul Log -->
+  <div class="modal-backdrop" id="modal-log">
+    <div class="modal">
+      <h3 class="card-title" style="font-size:20px;margin-bottom:4px;">Catat Hasil Kumpul Santai</h3>
+      <p style="font-size:13px;color:var(--ink-secondary);margin:0 0 16px;">Simpan ringkasan singkat untuk bahan evaluasi dan LPJ akhir periode.</p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="log-date">Tanggal</label>
+          <input class="input" id="log-date" placeholder="mis. 10 Jan 2027" />
+        </div>
+        <div class="field">
+          <label for="log-count">Jumlah Hadir</label>
+          <input class="input" type="number" min="0" id="log-count" placeholder="8" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="log-title">Judul / Topik yang Dibahas</label>
+        <input class="input" id="log-title" placeholder="mis. Bertahan Hidup di Musim Laporan Praktikum" />
+      </div>
+      <div class="field">
+        <label for="log-note">Catatan / Poin Obrolan</label>
+        <textarea class="textarea" id="log-note" placeholder="Ringkas poin menarik atau ide untuk pertemuan berikutnya..."></textarea>
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('modal-log')">Batal</button>
+        <button class="btn btn-sage" onclick="saveLog()">Simpan Riwayat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirm Reset -->
+  <div class="modal-backdrop" id="modal-reset">
+    <div class="modal" style="max-width:420px;">
+      <h3 class="card-title" style="font-size:20px;margin-bottom:6px;">Reset ke Data Default?</h3>
+      <p style="font-size:13.5px;color:var(--ink-secondary);margin:0 0 18px;">Semua perubahan tugas, draf mading, presensi, dan catatan lokal di browser ini akan dikembalikan ke isi awal.</p>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button class="btn" onclick="closeModal('modal-reset')">Batal</button>
+        <button class="btn btn-danger" onclick="confirmReset()">Ya, Reset Sekarang</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <script>
+    const STORAGE_KEY = 'ruang_gagasan_rpk_faperta_ump_v1';
+
+    const TOPIC_POOL = [
+      { category: 'Perkuliahan', text: 'Trik paling ampuh biar laporan praktikum tidak dikerjakan sistem kebut semalam?' },
+      { category: 'Teknologi & Riset', text: 'Cara pakai AI buat bantu pahami jurnal kuliah tanpa bikin kepala ikut malas mikir.' },
+      { category: 'Lintas Prodi', text: 'Mitos vs fakta paling lucu tentang jurusan masing-masing di Fakultas Pertanian UMP.' },
+      { category: 'Manajemen Waktu', text: 'Bagi waktu antara kuliah, organisasi IMM, istirahat, dan hiburan: bagian mana yang paling sering bocor?' },
+      { category: 'Chemistry Tim', text: 'Momen paling bikin ngakak atau paling berkesan selama jadi mahasiswa baru sampai sekarang.' },
+      { category: 'Kampus & Kuliner', text: 'Rekomendasi tempat makan hemat dan spot nugas paling nyaman di sekitar kampus.' },
+      { category: 'Akademik Ringan', text: 'Referensi buku, channel YouTube, atau jurnal favorit yang pernah nyelamatin tugas kuliahmu.' },
+      { category: 'Kesehatan Mental', text: 'Tanda-tanda burnout kuliah versi kamu sendiri dan cara paling realistis buat reset energi.' },
+      { category: 'Ide Mading', text: 'Kalau boleh isi satu kolom mading bulan depan tanpa disensor gaya bahasa, mau nulis soal apa?' },
+      { category: 'Prospek & Karier', text: 'Bayangan karier atau rencana usaha pertanian/pangan/perikanan/kehutanan yang bikin penasaran.' },
+      { category: 'Etika Diskusi', text: 'Kenapa obrolan kecil berdelapan di sekretariat sering lebih hidup daripada seminar besar?' },
+      { category: 'Organisasi', text: 'Satu hal yang pengin banget diperbaiki atau ditambah biar sekretariat terasa kayak rumah sendiri.' },
+      { category: 'Sitasi & Karya', text: 'Pengalaman pertama pakai Mendeley atau Zotero: langsung lancar atau sempat bikin emosi?' },
+      { category: 'Ice Breaking', text: 'Satu lagu, film, atau dokumenter yang wajib ditonton bareng di pertemuan santai berikutnya.' }
+    ];
+
+    const DEFAULT_STATE = {
+      mading: {
+        edition: 'Vol. 01',
+        month: 'Januari 2027',
+        pic: 'Kabid & Sekbid RPK',
+        theme: 'Mulai dari Obrolan Kecil: Kuliah Lancar, Tim Makin Akrab',
+        canvaLink: '',
+        slots: [
+          {
+            id: 'slot-1',
+            label: '01 · Sorotan Utama',
+            title: 'Biar Organisasi Nggak Bikin Kuliah Keteteran',
+            body: 'Kuncinya bukan sibuk tiap hari, tapi ritme yang masuk akal. Fokus pada tugas kecil yang jelas, tahu prioritas pekan UTS/UAS, dan berani bilang kalau memang sedang padat jadwal praktikum.'
+          },
+          {
+            id: 'slot-2',
+            label: '02 · Pojok Kuliah Faperta',
+            title: 'Starter Pack Berburu Jurnal & Sitasi Rapi',
+            body: '1. Cari literatur lewat Google Scholar atau Garuda.\n2. Simpan PDF dan daftar pustaka otomatis pakai Zotero/Mendeley.\n3. Buat template catatan bacaan singkat: judul, masalah, metode, dan hasil utama.'
+          },
+          {
+            id: 'slot-3',
+            label: '03 · Suara Kader',
+            title: 'Opini Singkat: Sekretariat Itu Ruang Singgah',
+            body: 'Mampir ke sekretariat tidak harus selalu bawa urusan rapat berat. Kadang cukup duduk sebentar, tukar cerita soal dosen dan laporan, lalu ide-ide tulisan justru muncul dari situ.'
+          },
+          {
+            id: 'slot-4',
+            label: '04 · Agenda & Kotak Interaktif',
+            title: 'Yuk Kumpul Santai Edisi Perdana!',
+            body: 'Punya unek-unek tugas kuliah, ide tema diskusi, atau rekomendasi buku/film? Tempelkan di sticky notes samping mading ini — dua minggu lagi kita bahas bareng sambil ngopi santai.'
+          }
+        ],
+        checklist: [
+          { id: 'c1', text: 'Sepakati tema edisi & bagi 4 slot tulisan ringan', done: true },
+          { id: 'c2', text: 'Kumpulkan draf tulisan dari pengurus/kader', done: true },
+          { id: 'c3', text: 'Salin draf teks & tata layout visual di Canva bareng Sekbid', done: false },
+          { id: 'c4', text: 'Cetak A4 (HVS 80–100 gsm atau matte paper)', done: false },
+          { id: 'c5', text: 'Pasang di papan sekretariat + sediakan sticky notes & pulpen', done: false },
+          { id: 'c6', text: 'Kirim file visual ke Bidang Medkom untuk rilis IG', done: false }
+        ]
+      },
+      notes: [
+        { id: 'n1', author: 'Pengurus RPK', text: 'Bahas tips lolos laporan praktikum tanpa begadang dong!', tone: 'ivory' },
+        { id: 'n2', author: 'Kader Agrotek', text: 'Pengin sesi kenalan santai lintas angkatan + rekomendasi jurnal gratis.', tone: 'sage' },
+        { id: 'n3', author: 'Kader ITP', text: 'Boleh usul bedah dokumenter pendek di kumpul berikutnya?', tone: 'rose' }
+      ],
+      kumpul: {
+        title: 'Kumpul Santai #1: Cerita Kuliah & Bangun Chemistry',
+        date: 'Jumat, 8 Januari 2027',
+        time: '15.30 – 17.00 WIB',
+        place: 'Sekretariat PK IMM Fakultas Pertanian UMP',
+        topic: 'Berbagi cerita dinamika perkuliahan lintas prodi, trik atur laporan praktikum, dan ngobrol santai supaya anggota makin dekat.',
+        note: 'Datang santai aja, boleh bawa camilan atau minum masing-masing. Nggak ada dress code formal.',
+        currentTopicIdx: 0,
+        attendees: [
+          { id: 'a1', name: 'Kabid RPK', prodi: 'Agroteknologi', status: 'Hadir' },
+          { id: 'a2', name: 'Sekbid RPK', prodi: 'Agribisnis', status: 'Hadir' },
+          { id: 'a3', name: 'Anggota RPK 1', prodi: 'Ilmu & Teknologi Pangan', status: 'Hadir' }
+        ],
+        logs: [
+          {
+            id: 'l1',
+            date: '20 Des 2026',
+            title: 'Obrolan Awal Pengurus RPK',
+            count: 5,
+            note: 'Sepakat merampingkan proker awal menjadi 2 fokus: Mading Sekretariat dan Kumpul Santai agar lebih realistis dan konsisten.'
+          }
+        ]
+      },
+      tasks: [
+        {
+          id: 't1',
+          title: 'Siapkan referensi palet warna & tata letak Canva untuk Mading Vol. 01',
+          proker: 'Mading Sekretariat',
+          pic: 'Sekbid RPK',
+          due: 'Rabu, 20.00 WIB',
+          status: 'Proses',
+          note: 'Cukup cari 1–2 referensi gaya bersih ala majalah editorial di Pinterest/Canva.'
+        },
+        {
+          id: 't2',
+          title: 'Tulis draf singkat kolom Pojok Kuliah (tips cari jurnal & Zotero)',
+          proker: 'Mading Sekretariat',
+          pic: 'Kabid RPK',
+          due: 'Kamis, 16.00 WIB',
+          status: 'Selesai',
+          note: 'Sudah siap disalin lewat tombol Salin Draf Teks Canva.'
+        },
+        {
+          id: 't3',
+          title: 'Beli 1 blok sticky notes & 2 pulpen untuk papan interaktif',
+          proker: 'Mading Sekretariat',
+          pic: 'Anggota RPK 1',
+          due: 'Jumat pagi',
+          status: 'Belum',
+          note: 'Pilih warna pastel/lembut biar senada sama papan mading.'
+        },
+        {
+          id: 't4',
+          title: 'Kirim undangan Kumpul Santai #1 ke grup WhatsApp komisariat',
+          proker: 'Kumpul Santai',
+          pic: 'Sekbid RPK',
+          due: 'Rabu, 19.00 WIB',
+          status: 'Belum',
+          note: 'Tinggal salin dari tombol Salin Undangan WA di tab Kumpul Santai.'
+        },
+        {
+          id: 't5',
+          title: 'Cek kesiapan tempat & air minum di sekretariat sebelum sesi mulai',
+          proker: 'Kumpul Santai',
+          pic: 'Anggota RPK 2',
+          due: 'Jumat, 15.00 WIB',
+          status: 'Belum',
+          note: 'Buka jendela/tikar biar suasana nyaman buat ngobrol.'
+        }
+      ]
+    };
+
+    let state = loadState();
+    let taskFilter = 'Semua';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        if (!parsed.mading || !parsed.kumpul || !Array.isArray(parsed.tasks)) {
+          return structuredClone(DEFAULT_STATE);
+        }
+        return parsed;
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const b = document.getElementById('mobile-save-badge');
+        if (b) {
+          b.textContent = 'Tersimpan';
+          setTimeout(() => { b.textContent = 'Tersimpan'; }, 800);
+        }
+      } catch (e) {
+        showToast('Penyimpanan browser penuh atau diblokir.');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function uid(prefix) {
+      return prefix + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toast-wrap');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.remove(); }, 2800);
+    }
+
+    async function copyText(text, okMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(okMsg);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast(okMsg);
+      }
+    }
+
+    /* Navigation */
+    function switchTab(tab) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById('tab-' + tab);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-btn, .mobile-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderAll();
+    }
+
+    /* Modals */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.classList.contains('modal-backdrop')) {
+        e.target.classList.remove('open');
+      }
+    });
+
+    /* Render Ringkasan */
+    function renderOverview() {
+      const totalCheck = state.mading.checklist.length;
+      const doneCheck = state.mading.checklist.filter(c => c.done).length;
+      const madingPct = totalCheck ? Math.round((doneCheck / totalCheck) * 100) : 0;
+
+      const totalTasks = state.tasks.length;
+      const doneTasks = state.tasks.filter(t => t.status === 'Selesai').length;
+      const hadirCount = state.kumpul.attendees.filter(a => a.status === 'Hadir').length;
+
+      document.getElementById('kpi-grid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Edisi Mading</div>
+          <div class="kpi-value">${escapeHtml(state.mading.edition || 'Vol. 01')}</div>
+          <div class="kpi-note">${escapeHtml(state.mading.month)} • ${doneCheck}/${totalCheck} tahap</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Presensi Kumpul</div>
+          <div class="kpi-value">${hadirCount}</div>
+          <div class="kpi-note">Terdaftar hadir sesi ini</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tugas Selesai</div>
+          <div class="kpi-value">${doneTasks}/${totalTasks}</div>
+          <div class="kpi-note">${totalTasks - doneTasks} tugas masih berjalan</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Sticky Notes</div>
+          <div class="kpi-value">${state.notes.length}</div>
+          <div class="kpi-note">Aspirasi &amp; ide kader masuk</div>
+        </div>
+      `;
+
+      document.getElementById('ov-mading-edition').textContent = state.mading.edition || 'Vol. 01';
+      document.getElementById('ov-mading-pct').textContent = madingPct + '%';
+      document.getElementById('ov-mading-bar').style.width = madingPct + '%';
+
+      document.getElementById('ov-kumpul-count').textContent = state.kumpul.logs.length + ' riwayat';
+      document.getElementById('ov-kumpul-title').textContent = state.kumpul.title || 'Belum dijadwalkan';
+      document.getElementById('ov-kumpul-meta').textContent = `${state.kumpul.date} • ${state.kumpul.time} • ${state.kumpul.place}`;
+
+      const pending = state.tasks.filter(t => t.status !== 'Selesai').slice(0, 4);
+      const wrap = document.getElementById('ov-pending-tasks');
+      if (!pending.length) {
+        wrap.innerHTML = `<div class="card-soft" style="text-align:center;color:var(--sage);font-weight:600;">Semua tugas tim sudah selesai. Mantap!</div>`;
+      } else {
+        wrap.innerHTML = pending.map(t => taskRowHtml(t)).join('');
+      }
+    }
+
+    /* Render Mading */
+    function renderMading() {
+      document.getElementById('m-edition').value = state.mading.edition || '';
+      document.getElementById('m-month').value = state.mading.month || '';
+      document.getElementById('m-pic').value = state.mading.pic || '';
+      document.getElementById('m-theme').value = state.mading.theme || '';
+      document.getElementById('m-canva').value = state.mading.canvaLink || '';
+
+      const slotsGrid = document.getElementById('mading-slots-grid');
+      slotsGrid.innerHTML = state.mading.slots.map((s, idx) => `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span class="badge badge-maroon">${escapeHtml(s.label)}</span>
+          </div>
+          <div class="field">
+            <label>Judul Kartu</label>
+            <input class="input" value="${escapeHtml(s.title)}" oninput="updateMadingSlot(${idx}, 'title', this.value)" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>Isi Ringkas</label>
+            <textarea class="textarea" oninput="updateMadingSlot(${idx}, 'body', this.value)">${escapeHtml(s.body)}</textarea>
+          </div>
+        </div>
+      `).join('');
+
+      const doneCount = state.mading.checklist.filter(c => c.done).length;
+      document.getElementById('mading-check-badge').textContent = `${doneCount}/${state.mading.checklist.length}`;
+
+      document.getElementById('mading-checklist').innerHTML = state.mading.checklist.map(c => `
+        <label class="check-item ${c.done ? 'done' : ''}" style="cursor:pointer;">
+          <input type="checkbox" class="check-box" ${c.done ? 'checked' : ''} onchange="toggleCheck('${c.id}')" />
+          <span class="check-title" style="font-size:13.5px;">${escapeHtml(c.text)}</span>
+        </label>
+      `).join('');
+
+      const notesGrid = document.getElementById('sticky-notes-grid');
+      if (!state.notes.length) {
+        notesGrid.innerHTML = `<div class="card-soft" style="grid-column:1/-1;text-align:center;color:var(--ink-muted);font-size:13px;">Belum ada catatan. Tambahkan catatan pancingan pertama!</div>`;
+      } else {
+        notesGrid.innerHTML = state.notes.map(n => `
+          <div class="sticky-note sticky-${escapeHtml(n.tone || 'ivory')}">
+            <div style="line-height:1.45;">${escapeHtml(n.text)}</div>
+            <div class="sticky-foot">
+              <span>${escapeHtml(n.author || 'Anonim')}</span>
+              <button class="btn-ghost" style="padding:2px 6px;font-size:11px;cursor:pointer;border:none;border-radius:6px;" onclick="deleteNote('${n.id}')" title="Hapus catatan">Hapus</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderPrintSheet();
+    }
+
+    function updateMadingMeta(field, value) {
+      state.mading[field] = value;
+      saveState();
+      renderPrintSheet();
+      if (field === 'edition' || field === 'month') renderOverview();
+    }
+
+    function updateMadingSlot(idx, field, value) {
+      state.mading.slots[idx][field] = value;
+      saveState();
+      renderPrintSheet();
+    }
+
+    function toggleCheck(id) {
+      const item = state.mading.checklist.find(c => c.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderMading();
+        renderOverview();
+      }
+    }
+
+    function openNoteModal() {
+      document.getElementById('note-author').value = '';
+      document.getElementById('note-text').value = '';
+      document.getElementById('note-tone').value = 'ivory';
+      openModal('modal-note');
+    }
+
+    function saveNote() {
+      const text = document.getElementById('note-text').value.trim();
+      if (!text) {
+        showToast('Isi catatan tidak boleh kosong.');
+        return;
+      }
+      state.notes.unshift({
+        id: uid('note'),
+        author: document.getElementById('note-author').value.trim() || 'Kader Faperta',
+        text,
+        tone: document.getElementById('note-tone').value
+      });
+      saveState();
+      closeModal('modal-note');
+      renderMading();
+      renderOverview();
+      showToast('Catatan berhasil ditempel.');
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveState();
+      renderMading();
+      renderOverview();
+      showToast('Catatan dihapus.');
+    }
+
+    function copyCanvaDraft() {
+      const m = state.mading;
+      const lines = [
+        `DRAF TEKS MADING — RUANG GAGASAN (${m.edition} · ${m.month})`,
+        `PK IMM Fakultas Pertanian Universitas Muhammadiyah Palembang`,
+        `Tema Utama: ${m.theme}`,
+        `PJ Edisi: ${m.pic}`,
+        m.canvaLink ? `Tautan Canva/Drive: ${m.canvaLink}` : '',
+        ``,
+        `--- PALET WARNA & GAYA DISARANKAN ---`,
+        `Latar Kertas: #F8F7F4 (Putih Gading)`,
+        `Aksen Utama: #8B1E2D (Marun IMM)`,
+        `Aksen Kedua: #2E5A46 (Hijau Sage)`,
+        `Font Judul: Instrument Serif / Playfair Display`,
+        `Font Isi: Plus Jakarta Sans / Inter`,
+        ``,
+        `--- KONTEN PER BAGIAN ---`
+      ].filter(Boolean);
+
+      m.slots.forEach(s => {
+        lines.push(``);
+        lines.push(`[${s.label.toUpperCase()}]`);
+        lines.push(`Judul: ${s.title}`);
+        lines.push(s.body);
+      });
+
+      if (state.notes.length) {
+        lines.push(``);
+        lines.push(`[CONTOH STICKY NOTES / KOTAK INTERAKTIF]`);
+        state.notes.forEach((n, i) => {
+          lines.push(`${i + 1}. "${n.text}" — ${n.author}`);
+        });
+      }
+
+      copyText(lines.join('\n'), 'Draf teks Canva berhasil disalin!');
+    }
+
+    function renderPrintSheet() {
+      const m = state.mading;
+      const notesHtml = state.notes.slice(0, 6).map(n => `
+        <div class="print-note-item">
+          <div>"${escapeHtml(n.text)}"</div>
+          <div style="margin-top:4px;font-family:var(--font-mono);font-size:9.5px;color:#6E685F;">— ${escapeHtml(n.author)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('print-sheet').innerHTML = `
+        <div class="print-frame">
+          <div class="print-header">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:#8B1E2D;">
+                BIDANG RPK • PK IMM FAKULTAS PERTANIAN UMP
+              </div>
+              <div class="print-title">Ruang Gagasan</div>
+              <div style="font-size:12.5px;color:#4D4841;margin-top:4px;"><strong>Tema:</strong> ${escapeHtml(m.theme)}</div>
+            </div>
+            <div style="text-align:right;font-family:var(--font-mono);font-size:11px;color:#4D4841;">
+              <div>${escapeHtml(m.edition)}</div>
+              <div>${escapeHtml(m.month)}</div>
+            </div>
+          </div>
+
+          <div class="print-grid">
+            ${m.slots.map(s => `
+              <div class="print-box">
+                <div class="print-box-label">${escapeHtml(s.label)}</div>
+                <h4>${escapeHtml(s.title)}</h4>
+                <p>${escapeHtml(s.body)}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="print-notes">
+            <div class="print-box-label" style="color:#2E5A46;">Papan Interaktif • Titip Ide, Tips, atau Unek-Unek Kuliah</div>
+            <div class="print-note-row">${notesHtml || '<div class="print-note-item">Ruang kosong untuk tempel sticky notes kader.</div>'}</div>
+          </div>
+
+          <div class="print-footer">
+            <span>PJ Edisi: ${escapeHtml(m.pic)}</span>
+            <span>Periode 2026/2027 • Potong mengikuti garis putus-putus</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function printMading() {
+      renderPrintSheet();
+      window.print();
+    }
+
+    /* Render Kumpul Santai */
+    function renderKumpul() {
+      const k = state.kumpul;
+      document.getElementById('k-title').value = k.title || '';
+      document.getElementById('k-date').value = k.date || '';
+      document.getElementById('k-time').value = k.time || '';
+      document.getElementById('k-place').value = k.place || '';
+      document.getElementById('k-topic').value = k.topic || '';
+      document.getElementById('k-note').value = k.note || '';
+
+      const idx = (typeof k.currentTopicIdx === 'number' ? k.currentTopicIdx : 0) % TOPIC_POOL.length;
+      const t = TOPIC_POOL[idx];
+      document.getElementById('topic-category').textContent = t.category;
+      document.getElementById('random-topic-text').textContent = `"${t.text}"`;
+
+      const hadirCount = k.attendees.filter(a => a.status === 'Hadir').length;
+      document.getElementById('attendee-badge').textContent = `${hadirCount} hadir`;
+
+      const attWrap = document.getElementById('attendees-list');
+      if (!k.attendees.length) {
+        attWrap.innerHTML = `<div class="card-soft" style="font-size:13px;color:var(--ink-muted);text-align:center;">Belum ada daftar hadir.</div>`;
+      } else {
+        attWrap.innerHTML = k.attendees.map(a => `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);">
+            <div>
+              <div style="font-weight:600;font-size:13.5px;">${escapeHtml(a.name)}</div>
+              <div style="font-size:12px;color:var(--ink-muted);">${escapeHtml(a.prodi)}</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="badge ${a.status === 'Hadir' ? 'badge-sage' : 'badge-amber'}" style="border:none;cursor:pointer;" onclick="toggleAttendee('${a.id}')">${escapeHtml(a.status)}</button>
+              <button class="btn-ghost btn-sm" style="padding:4px 7px;" onclick="deleteAttendee('${a.id}')" title="Hapus">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const tbody = document.getElementById('kumpul-logs-body');
+      if (!k.logs.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--ink-muted);">Belum ada riwayat pertemuan.</td></tr>`;
+      } else {
+        tbody.innerHTML = k.logs.map(l => `
+          <tr>
+            <td style="font-family:var(--font-mono);font-size:12px;white-space:nowrap;">${escapeHtml(l.date)}</td>
+            <td><strong>${escapeHtml(l.title)}</strong></td>
+            <td><span class="badge badge-sage">${escapeHtml(l.count)} org</span></td>
+            <td style="color:var(--ink-secondary);">${escapeHtml(l.note)}</td>
+            <td><button class="btn btn-sm btn-ghost" style="color:var(--maroon);" onclick="deleteLog('${l.id}')">Hapus</button></td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    function updateKumpul(field, value) {
+      state.kumpul[field] = value;
+      saveState();
+      if (field === 'title' || field === 'date' || field === 'time' || field === 'place') {
+        renderOverview();
+      }
+    }
+
+    function spinRandomTopic() {
+      let next = Math.floor(Math.random() * TOPIC_POOL.length);
+      if (next === state.kumpul.currentTopicIdx) {
+        next = (next + 1) % TOPIC_POOL.length;
+      }
+      state.kumpul.currentTopicIdx = next;
+      saveState();
+      renderKumpul();
+    }
+
+    function useTopicForSession() {
+      const t = TOPIC_POOL[state.kumpul.currentTopicIdx % TOPIC_POOL.length];
+      state.kumpul.topic = t.text;
+      saveState();
+      renderKumpul();
+      showToast('Topik dipakai ke jadwal pertemuan.');
+    }
+
+    function copyKumpulInvite() {
+      const k = state.kumpul;
+      const msg = [
+        `Assalamu'alaikum teman-teman! 👋`,
+        ``,
+        `Yuk mampir di *${k.title}* bareng Bidang RPK PK IMM Faperta UMP:`,
+        `📅 Hari/Tanggal: ${k.date}`,
+        `⏰ Waktu: ${k.time}`,
+        `📍 Lokasi: ${k.place}`,
+        `💬 Obrolan kita: ${k.topic}`,
+        k.note ? `\nCatatan: ${k.note}` : '',
+        ``,
+        `Yang lagi senggang kabari ya, biar makin ramai & akrab! Ditunggu 🙌`
+      ].filter(Boolean).join('\n');
+      copyText(msg, 'Undangan WhatsApp berhasil disalin!');
+    }
+
+    function addAttendee() {
+      const name = document.getElementById('att-name').value.trim();
+      const prodi = document.getElementById('att-prodi').value;
+      if (!name) {
+        showToast('Isi nama anggota terlebih dahulu.');
+        return;
+      }
+      state.kumpul.attendees.push({
+        id: uid('att'),
+        name,
+        prodi,
+        status: 'Hadir'
+      });
+      document.getElementById('att-name').value = '';
+      saveState();
+      renderKumpul();
+      renderOverview();
+      showToast('Peserta ditambahkan.');
+    }
+
+    function toggleAttendee(id) {
+      const a = state.kumpul.attendees.find(x => x.id === id);
+      if (a) {
+        a.status = a.status === 'Hadir' ? 'Izin' : 'Hadir';
+        saveState();
+        renderKumpul();
+        renderOverview();
+      }
+    }
+
+    function deleteAttendee(id) {
+      state.kumpul.attendees = state.kumpul.attendees.filter(x => x.id !== id);
+      saveState();
+      renderKumpul();
+      renderOverview();
+    }
+
+    function openLogModal() {
+      const hadirCount = state.kumpul.attendees.filter(a => a.status === 'Hadir').length;
+      document.getElementById('log-date').value = state.kumpul.date.replace(/^[^,]+,\s*/, '');
+      document.getElementById('log-count').value = hadirCount || '';
+      document.getElementById('log-title').value = state.kumpul.title || '';
+      document.getElementById('log-note').value = '';
+      openModal('modal-log');
+    }
+
+    function saveLog() {
+      const title = document.getElementById('log-title').value.trim();
+      const date = document.getElementById('log-date').value.trim();
+      if (!title || !date) {
+        showToast('Tanggal dan judul pertemuan wajib diisi.');
+        return;
+      }
+      state.kumpul.logs.unshift({
+        id: uid('log'),
+        date,
+        title,
+        count: Number(document.getElementById('log-count').value) || 0,
+        note: document.getElementById('log-note').value.trim() || '-'
+      });
+      saveState();
+      closeModal('modal-log');
+      renderKumpul();
+      renderOverview();
+      showToast('Riwayat pertemuan disimpan.');
+    }
+
+    function deleteLog(id) {
+      state.kumpul.logs = state.kumpul.logs.filter(l => l.id !== id);
+      saveState();
+      renderKumpul();
+      renderOverview();
+    }
+
+    /* Tasks & Team */
+    function statusBadgeClass(status) {
+      if (status === 'Selesai') return 'badge-sage';
+      if (status === 'Proses') return 'badge-amber';
+      return 'badge-neutral';
+    }
+
+    function taskRowHtml(t) {
+      const prokerClass = t.proker === 'Kumpul Santai' ? 'badge-sage' : 'badge-maroon';
+      return `
+        <div class="task-item">
+          <div style="flex:1;min-width:220px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:14px;${t.status === 'Selesai' ? 'text-decoration:line-through;color:var(--ink-muted);' : ''}">${escapeHtml(t.title)}</strong>
+            </div>
+            <div class="task-meta">
+              <span class="badge ${prokerClass}">${escapeHtml(t.proker)}</span>
+              <span class="badge ${statusBadgeClass(t.status)}">${escapeHtml(t.status)}</span>
+              <span>PIC: <strong>${escapeHtml(t.pic)}</strong></span>
+              <span>Tenggat: ${escapeHtml(t.due)}</span>
+            </div>
+            ${t.note ? `<div style="font-size:12.5px;color:var(--ink-secondary);margin-top:6px;">${escapeHtml(t.note)}</div>` : ''}
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="copyTaskWA('${t.id}')">Salin Chat WA</button>
+            <button class="btn btn-sm" onclick="cycleTaskStatus('${t.id}')">${t.status === 'Selesai' ? 'Buka Lagi' : 'Ubah Status'}</button>
+            <button class="btn btn-sm btn-ghost" onclick="openTaskModal('${t.id}')">Edit</button>
+            <button class="btn btn-sm btn-ghost" style="color:var(--maroon);" onclick="deleteTask('${t.id}')">Hapus</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTasks() {
+      let filtered = state.tasks.slice();
+      if (taskFilter === 'Mading Sekretariat' || taskFilter === 'Kumpul Santai') {
+        filtered = filtered.filter(t => t.proker === taskFilter);
+      } else if (taskFilter === 'Belum Selesai') {
+        filtered = filtered.filter(t => t.status !== 'Selesai');
+      }
+
+      document.getElementById('task-summary-text').textContent = `${filtered.length} tugas ditampilkan`;
+      const wrap = document.getElementById('tasks-list');
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="card-soft" style="text-align:center;color:var(--ink-muted);font-size:13.5px;">Tidak ada tugas di kategori ini.</div>`;
+      } else {
+        wrap.innerHTML = filtered.map(t => taskRowHtml(t)).join('');
+      }
+    }
+
+    function setTaskFilter(filter, btnEl) {
+      taskFilter = filter;
+      document.querySelectorAll('#task-filter-pills .pill').forEach(p => p.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderTasks();
+    }
+
+    function openTaskModal(editId) {
+      const titleEl = document.getElementById('modal-task-title');
+      if (editId) {
+        const t = state.tasks.find(x => x.id === editId);
+        if (!t) return;
+        titleEl.textContent = 'Edit Tugas Mikro';
+        document.getElementById('task-edit-id').value = t.id;
+        document.getElementById('task-title').value = t.title;
+        document.getElementById('task-proker').value = t.proker;
+        document.getElementById('task-pic').value = t.pic;
+        document.getElementById('task-due').value = t.due;
+        document.getElementById('task-status').value = t.status;
+        document.getElementById('task-note').value = t.note || '';
+      } else {
+        titleEl.textContent = 'Tambah Tugas Mikro';
+        document.getElementById('task-edit-id').value = '';
+        document.getElementById('task-title').value = '';
+        document.getElementById('task-proker').value = 'Mading Sekretariat';
+        document.getElementById('task-pic').value = '';
+        document.getElementById('task-due').value = '';
+        document.getElementById('task-status').value = 'Belum';
+        document.getElementById('task-note').value = '';
+      }
+      openModal('modal-task');
+    }
+
+    function saveTask() {
+      const title = document.getElementById('task-title').value.trim();
+      const pic = document.getElementById('task-pic').value.trim();
+      if (!title || !pic) {
+        showToast('Nama tugas dan PIC wajib diisi.');
+        return;
+      }
+      const editId = document.getElementById('task-edit-id').value;
+      const payload = {
+        title,
+        proker: document.getElementById('task-proker').value,
+        pic,
+        due: document.getElementById('task-due').value.trim() || 'Fleksibel',
+        status: document.getElementById('task-status').value,
+        note: document.getElementById('task-note').value.trim()
+      };
+
+      if (editId) {
+        const idx = state.tasks.findIndex(x => x.id === editId);
+        if (idx >= 0) state.tasks[idx] = { ...state.tasks[idx], ...payload };
+        showToast('Tugas diperbarui.');
+      } else {
+        state.tasks.unshift({ id: uid('task'), ...payload });
+        showToast('Tugas baru ditambahkan.');
+      }
+      saveState();
+      closeModal('modal-task');
+      renderAll();
+    }
+
+    function cycleTaskStatus(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      const order = ['Belum', 'Proses', 'Selesai'];
+      t.status = order[(order.indexOf(t.status) + 1) % order.length];
+      saveState();
+      renderAll();
+      showToast(`Status diubah menjadi "${t.status}".`);
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState();
+      renderAll();
+      showToast('Tugas dihapus.');
+    }
+
+    function copyTaskWA(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      const msg = [
+        `Halo ${t.pic}, izin check-in santai ya 🙌`,
+        `Untuk proker *${t.proker}*, bagian ini kira-kira aman atau ada yang lagi mentok?`,
+        ``,
+        `• Tugas: ${t.title}`,
+        `• Target waktu: ${t.due}`,
+        t.note ? `• Catatan: ${t.note}` : '',
+        ``,
+        `Kalau lagi padat jadwal kuliah kabari aja ya, biar kita atur bareng. Makasih sebelumnya!`
+      ].filter(Boolean).join('\n');
+      copyText(msg, `Pesan WA untuk ${t.pic} berhasil disalin!`);
+    }
+
+    /* Export / Import / Reset */
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'data-rpk-faperta-ump.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Cadangan JSON berhasil diunduh.');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.mading || !parsed.kumpul || !Array.isArray(parsed.tasks)) {
+            throw new Error('Struktur JSON tidak sesuai');
+          }
+          state = parsed;
+          saveState();
+          renderAll();
+          showToast('Data JSON berhasil dimuat.');
+        } catch (err) {
+          showToast('File JSON tidak valid untuk portal ini.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetModal() { openModal('modal-reset'); }
+    function confirmReset() {
+      state = structuredClone(DEFAULT_STATE);
+      saveState();
+      closeModal('modal-reset');
+      renderAll();
+      showToast('Data berhasil dikembalikan ke default.');
+    }
+
+    function renderAll() {
+      renderOverview();
+      renderMading();
+      renderKumpul();
+      renderTasks();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
